@@ -1,0 +1,462 @@
+:root {
+    --bg-light: linear-gradient(120deg, #ffe0e6 0%, #e0f7fa 100%);
+    --bg-dark: linear-gradient(120deg, #23262e 0%, #2b2d34 100%);
+    --card-bg-light: #fff;
+    --card-bg-dark: #292c33;
+    --text-light: #333;
+    --text-dark: #fff;
+    --primary: #f06292;
+    --secondary: #26a69a;
+    --accent: #fadadd;
+    --error: #e57373;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg-light);
+    color: var(--text-light);
+    transition: 0.2s, color 0.2s;
+    overflow-x: hidden;
+}
+
+body.dark-mode {
+    background: var(--bg-dark);
+    color: var(--text-dark);
+}
+
+.container {
+    max-width: 900px;
+    margin: 100px auto 0 auto;
+    padding: 0 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Dark/Light Mode Toggle */
+#mode-toggle {
+    position: fixed;
+    top: 110px;
+    right: 30px;
+    background: var(--accent);
+    border: none;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    cursor: pointer;
+    font-size: 1.4em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99;
+    transition: 0.2s;
+}
+body.dark-mode #mode-toggle {
+    background: #23262e;
+    color: #ffd700;
+}
+
+/* Navigation Bar */
+.navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    width: 100vw;
+    background: var(--card-bg-light);
+    color: var(--primary);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    height: 56px;
+    z-index: 98;
+    font-weight: bold;
+    transition: 0.4s, color 0.4s;
+}
+body.dark-mode .navbar {
+    background: var(--card-bg-dark);
+    color: var(--accent);
+}
+
+/* Greeting in nav-title */
+.nav-title {
+    font-size: 1.4em;
+    font-family: 'Pacifico', cursive, Arial, sans-serif;
+    color: var(--primary);
+    transition: color 0.4s;
+}
+body.dark-mode .nav-title {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
+.nav-links li {
+    padding: 0 12px;
+}
+.nav-links li:last-child {
+    margin-right: 55px; 
+}
+.nav-links li a {
+    color: inherit;
+    text-decoration: none;
+    font-size: 1em;
+    padding: 4px 4px;
+    border-radius: 5px;
+    transition: 0.15s;
+}
+.nav-links li a:hover, .nav-links li a:focus {
+    background: var(--accent);
+}
+.nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    left: 150px;
+}
+.nav-hamburger span {
+    display: block;
+    height: 4px;
+    width: 28px;
+    background: var(--primary);
+    border-radius: 2px;
+    transition: 0.4s;
+}
+body.dark-mode .nav-hamburger span {
+    background: var(--accent);
+}
+
+/* Floating sewing buttons background */
+#floating-buttons {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+}
+.floating-btn {
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ffffff 60%, #fadadd 100%);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    border: 2px solid #f06292;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    animation: floatBtn 15s linear infinite;
+}
+.floating-btn svg {
+    width: 22px;
+    height: 22px;
+    opacity: 0.8;
+}
+@keyframes floatBtn {
+    0% { transform: translateY(0) rotate(0deg);}
+    100% { transform: translateY(-100vh) rotate(360deg);}
+}
+
+/* Profile Card */
+.profile-card {
+    position: relative;
+    z-index: 2;
+    max-width: 350px;
+    background: var(--card-bg-light);
+    border-radius: 20px;
+    box-shadow: 0 6px 30px rgba(0,0,0,0.10);
+    text-align: center;
+    padding: 35px 25px 30px 25px;
+    margin: 0 auto;
+    transition: 0.4s;
+}
+body.dark-mode .profile-card {
+    background: var(--card-bg-dark);
+}
+.profile-pic {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin-bottom: 18px;
+    object-fit: cover;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    border: 3px solid var(--accent);
+}
+h1 {
+    font-family: 'Pacifico', cursive, Arial, sans-serif;
+    font-size: 2.2em;
+    color: var(--primary);
+    margin: 0 0 8px 0;
+}
+body.dark-mode h1 {
+    color: var(--accent);
+}
+h2 {
+    font-size: 1em;
+    color: var(--secondary);
+    margin-bottom: 14px;
+    font-weight: 400;
+}
+#bio-text {
+    color: #757575;
+    font-size: 1.01em;
+    margin-bottom: 22px;
+    line-height: 1.5;
+    transition: color 0.2s;
+}
+body.dark-mode #bio-text {
+    color: #ddd;
+}
+
+/* Sewing-style button for bio color change */
+.sewing-style-btn {
+    background: none;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    position: relative;
+    padding: 0;
+    transition: transform 0s;
+}
+.sewing-style-btn svg {
+    display: block;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border-radius: 50%;
+    transition: box-shadow 0.18s;
+}
+.sewing-style-btn:hover svg {
+    box-shadow: 0 4px 16px rgba(240,98,146,0.18);
+    background: #f8bbd0;
+}
+.sewing-style-btn:active {
+    transform: scale(0.96);
+}
+.btn-text {
+    color: var(--primary);
+    user-select: none;
+    padding-left: 2px;
+}
+body.dark-mode .btn-text {
+    color: var(--accent);
+}
+
+/* Social Media Card Design */
+.social-card {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 10px;
+    flex-wrap: wrap;
+    width: 100%;
+    box-sizing: border-box;
+}
+.card-link {
+    background: var(--accent);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 18px;
+    color: var(--primary);
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.18s, color 0.18s;
+    min-width: 120px;
+    flex: 1 1 150px;
+    justify-content: flex-start;
+    box-sizing: border-box;
+    margin-bottom: 8px;
+}
+.card-link img {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.11);
+}
+.card-link:hover, .card-link:focus {
+    background: var(--primary);
+    color: var(--accent);
+}
+body.dark-mode .card-link {
+    background: #44475a;
+    color: var(--accent);
+}
+body.dark-mode .card-link:hover, body.dark-mode .card-link:focus {
+    background: var(--accent);
+    color: var(--primary);
+}
+
+/* Contact Form */
+.contact-form {
+    background: var(--card-bg-light);
+    border-radius: 18px;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.09);
+    padding: 28px 30px 24px 30px;
+    min-width: 280px;
+    max-width: 380px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: 0.4s;
+}
+body.dark-mode .contact-form {
+    background: var(--card-bg-dark);
+}
+.contact-form h3 {
+    margin: 0 0 10px 0;
+    text-align: center;
+    color: var(--primary);
+}
+body.dark-mode .contact-form h3 {
+    color: var(--accent);
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+.form-group input, .form-group textarea {
+    padding: 7px 10px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    font-size: 1em;
+    font-family: inherit;
+    background: #f8f8f8;
+    transition: border 0.2s;
+}
+body.dark-mode .form-group input,
+body.dark-mode .form-group textarea {
+    background: #292c33;
+    color: #fff;
+    border: 1px solid #333;
+}
+.form-group input:focus, .form-group textarea:focus {
+    border: 1.5px solid var(--primary);
+    outline: none;
+}
+.error-message {
+    color: var(--error);
+    font-size: 0.92em;
+    min-height: 18px;
+}
+.form-success {
+    color: var(--secondary);
+    font-size: 1em;
+    min-height: 18px;
+    display: block;
+    text-align: center;
+    margin-top: 6px;
+}
+.contact-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 0;
+    font-size: 1em;
+    font-weight: bold;
+    box-shadow: 0 1px 6px rgba(240,98,146,0.12);
+    cursor: pointer;
+    transition: 0.18s;
+}
+.contact-btn:hover, .contact-btn:focus {
+    background: var(--secondary);
+    color: #fff;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        max-width: 97vw;
+        padding: 0 2vw;
+    }
+    .profile-card,
+    .contact-form {
+        max-width: 98vw;
+        margin: 0 1vw;
+    }
+    .social-card {
+        gap: 10px;
+    }
+    .card-link {
+        flex: 1 1 180px;
+        padding: 10px 8px;
+        font-size: 0.95em;
+    }
+    .navbar {
+        padding: 0 12px;
+        height: 52px;
+    }
+    .nav-title {
+        font-size: 1.1em;
+    }
+     .nav-links {
+        flex-direction: column;
+        gap: 12px;
+        position: fixed;
+        top: 52px;
+        right: 0;
+        left: unset;
+        transform: unset;
+        background: var(--card-bg-light);
+        width: 170px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.09);
+        padding: 16px 0;
+        z-index: 97;
+        display: none;
+    }
+    body.dark-mode .nav-links {
+        background: var(--card-bg-dark);
+    }
+    .nav-links.active {
+        transform: translateX(0);
+        display: flex;
+    }
+    .nav-hamburger {
+        display: flex;
+        margin-right: 18px;
+    }
+}
+
+/* Hide hamburger on desktop */
+@media (min-width: 769px) {
+    .nav-hamburger {
+        display: none;
+    }
+    .nav-links {
+        position: static;
+        flex-direction: row;
+        box-shadow: none;
+        background: transparent;
+        width: auto;
+        padding: 0;
+        transform: none;
+    }
+}
